@@ -199,6 +199,8 @@ loru demo
 python scripts/capture_gui_shots.py   # refresh GUI screenshots
 ```
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup details, the good-first-issue path, PR checklist, and the MergeOS bounty claim flow.
+
 ---
 
 ## MergeOS bounties
