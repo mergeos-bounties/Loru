@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from loru.config import SAMPLES_DIR
 from loru.data.loader import list_sample_files, load_sequence, sequence_summary
-from loru.infer.text import gloss_to_sentence
+from loru.infer.text import gloss_to_sentence, sign_to_text
 from loru.models.vocab import DEFAULT_GLOSS
 
 
@@ -38,3 +38,26 @@ def test_school_sign_pack_has_sample_vocab_and_unique_frames() -> None:
     assert frames.shape[0] >= 6
     assert frames.shape[1:] == (21, 3)
     assert len({frame.tobytes() for frame in frames}) == frames.shape[0]
+
+
+def test_rice_sign_pack_has_sample_vocab_template_and_unique_frames() -> None:
+    path = SAMPLES_DIR / "rice.json"
+
+    assert path.exists()
+    assert "rice" in DEFAULT_GLOSS
+    assert gloss_to_sentence("rice") == "I want rice."
+
+    gloss, frames = load_sequence(path)
+    summary = sequence_summary(path)
+
+    assert gloss == "rice"
+    assert summary["language"] == "demo-asl"
+    assert frames.ndim == 3
+    assert frames.shape[0] >= 6
+    assert frames.shape[1:] == (21, 3)
+    assert len({frame.tobytes() for frame in frames}) == frames.shape[0]
+
+    result = sign_to_text(path)
+    assert result["true_gloss"] == "rice"
+    assert result["predicted_gloss"] == "rice"
+    assert result["text"] == "I want rice."
