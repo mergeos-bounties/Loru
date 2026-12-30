@@ -24,14 +24,14 @@ FRAMES = 16
 
 def phase_for(gloss: str, cycle_id: str) -> float:
     seed = hashlib.sha256(f"demo-asl:{gloss}:{cycle_id}".encode()).hexdigest()[0:8]
-    return int(seed, 16) / 0xFFFFFF
+    return int(seed, 16) / 0xFFFFFFFF
 
 
 def unique_frames(gloss: str, cycle_id: str, frames: int = FRAMES, joints: int = JOINTS) -> list:
     phase = phase_for(gloss, cycle_id)
     seq = []
     for f in range(frames):
-        t = f / max(1, frames - 1)
+        t = f / frames
         frame = []
         for j in range(joints):
             ang = t * math.pi * 2 + j * 0.15 + phase * math.pi * 2
